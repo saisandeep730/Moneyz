@@ -10,6 +10,9 @@ Implement core transaction and budget management features.
 
 ## Active Tasks
 
+- [x] Fix P0: deleteTransaction settlement recalculation bug
+- [x] Fix P0: logout() clears state instead of injecting demo data
+
 See `docs/14_BACKLOG.md` for the full sprint backlog.
 
 ## Blockers

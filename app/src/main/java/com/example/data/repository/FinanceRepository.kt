@@ -366,7 +366,16 @@ class FinanceRepository(private val context: Context) {
 
     fun logout() {
         firebaseAuth?.signOut()
-        setupDummyLocalData() // go to pre-configured local mock user so the app behaves nicely
+        clearAllState()
+    }
+
+    private fun clearAllState() {
+        localProfile = null
+        localFriends.clear()
+        localTransactions.clear()
+        _userProfile.value = null
+        _friends.value = emptyList()
+        _transactions.value = emptyList()
     }
 
     fun forgotPassword(email: String, onResult: (Boolean, String?) -> Unit) {
@@ -598,6 +607,36 @@ class FinanceRepository(private val context: Context) {
         }
     }
 
+    // Compute friend net balance immediately before a specific transaction was created
+    // by replaying all friend transactions in chronological order up to (excluding) the target.
+    // This is used to correctly reverse settlement transactions.
+    private fun computeFriendBalanceBeforeTransaction(txId: String, friendId: String): Double {
+        val friendTxs = localTransactions
+            .filter { it.friendId == friendId }
+            .sortedBy { it.date }
+
+        var balance = 0.0
+        for (tx in friendTxs) {
+            if (tx.transactionId == txId) break
+            balance = applyFriendTxEffect(balance, tx)
+        }
+        return balance
+    }
+
+    private fun applyFriendTxEffect(balance: Double, tx: FinanceTransaction): Double {
+        return when (tx.type) {
+            FinanceTransaction.TYPE_LENT -> balance + tx.amount
+            FinanceTransaction.TYPE_BORROWED -> balance - tx.amount
+            FinanceTransaction.TYPE_FRIEND_PAID_FOR_ME -> balance - tx.amount
+            FinanceTransaction.TYPE_I_PAID_FOR_FRIEND -> balance + tx.amount
+            FinanceTransaction.TYPE_SETTLEMENT -> {
+                // A settlement reduces absolute balance toward zero
+                if (balance >= 0) balance - tx.amount else balance + tx.amount
+            }
+            else -> balance
+        }
+    }
+
     fun deleteTransaction(txId: String, onResult: (Boolean) -> Unit) {
         val profile = _userProfile.value ?: return
         val tx = _transactions.value.find { it.transactionId == txId } ?: return
@@ -636,10 +675,21 @@ class FinanceRepository(private val context: Context) {
             }
             FinanceTransaction.TYPE_SETTLEMENT -> {
                 if (friend != null) {
-                    if (friend.netBalance >= 0) {
+                    // Use the friend balance BEFORE this settlement was applied
+                    // to correctly determine the reversal direction.
+                    // Using the current friend.netBalance is wrong because
+                    // subsequent transactions may have changed the sign.
+                    val balanceBeforeSettlement = computeFriendBalanceBeforeTransaction(
+                        txId, friendIdToUpdate!!
+                    )
+                    if (balanceBeforeSettlement >= 0) {
+                        // Settlement reduced a positive balance (friend repaid user).
+                        // Reversal: restore the debt —cash, +friend balance.
                         updatedCurrentBalance -= tx.amount
                         updatedFriendNetBalance += tx.amount
                     } else {
+                        // Settlement reduced a negative balance (user repaid friend).
+                        // Reversal: restore the debt +cash, -friend balance.
                         updatedCurrentBalance += tx.amount
                         updatedFriendNetBalance -= tx.amount
                     }
