@@ -1,0 +1,6 @@
+{
+  "name": "Moneyz",
+  "description": "Moneyz - Simple personal finance app for students and teenagers (Money for Gen Z).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

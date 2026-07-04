@@ -1,0 +1,28 @@
+# CODEOWNERS — Defines who owns which files in the repository
+
+# Default owners for the entire repository
+* @moneyz/maintainers
+
+# App source code
+/app/src/ @moneyz/android-engineers
+
+# Build configuration
+/build.gradle.kts @moneyz/android-engineers
+/settings.gradle.kts @moneyz/android-engineers
+/gradle/ @moneyz/android-engineers
+
+# Documentation
+/docs/ @moneyz/tech-writers
+
+# GitHub configuration
+/.github/ @moneyz/maintainers
+
+# CI/CD
+/.github/workflows/ @moneyz/devops
+
+# Scripts
+/scripts/ @moneyz/devops
+
+# Infrastructure and configuration
+/dependabot.yml @moneyz/maintainers
+/CODEOWNERS @moneyz/maintainers

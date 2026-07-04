@@ -1,0 +1,24 @@
+# Git attributes — ensure consistent line endings and diff behavior
+
+# Normalize line endings to LF for all text files
+* text=auto eol=lf
+
+# Binary files — do not attempt to diff or normalize
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.keystore binary
+*.jks binary
+*.db binary
+*.apk binary
+*.aab binary
+
+# Gradle wrapper — enforce LF
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+
+# Linguist overrides — mark generated/metadata files
+gradle/verification-metadata.xml linguist-generated=true

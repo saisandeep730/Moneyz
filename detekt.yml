@@ -1,0 +1,100 @@
+# Detekt configuration for Moneyz
+# See: https://detekt.dev/docs/gettingstarted/configurations
+
+build:
+  maxIssues: 30
+
+config:
+  validation: true
+
+processors:
+  active: true
+  exclude: ""
+
+console-reports:
+  active: true
+  exclude:
+    - "ProjectStatistics"
+    - "ComplexityReport"
+
+comments:
+  active: true
+  CommentOverPrivateFunction:
+    active: true
+  CommentOverPrivateProperty:
+    active: true
+  UndocumentedPublicClass:
+    active: true
+  UndocumentedPublicFunction:
+    active: true
+
+complexity:
+  active: true
+  ComplexCondition:
+    threshold: 4
+  LargeClass:
+    threshold: 600
+  LongMethod:
+    threshold: 60
+  TooManyFunctions:
+    thresholdInFiles: 15
+    thresholdInClasses: 15
+    thresholdInInterfaces: 15
+
+coroutines:
+  active: true
+  RedundantSuspendModifier:
+    active: true
+  SuspendFunSwallowedCancellation:
+    active: true
+
+exceptions:
+  active: true
+  TooGenericExceptionCaught:
+    active: true
+    exceptionNames:
+      - ArrayIndexOutOfBoundsException
+      - Exception
+      - Throwable
+
+formatting:
+  active: true
+  autoCorrect: true
+  ImportOrdering:
+    active: true
+    autoCorrect: true
+
+naming:
+  active: true
+  FunctionNaming:
+    active: true
+    ignoreAnnotated:
+      - "Composable"
+      - "Test"
+
+performance:
+  active: true
+  SpreadOperator:
+    active: true
+  UnnecessaryTemporaryInstantiation:
+    active: true
+
+potential-bugs:
+  active: true
+  DuplicateCaseInWhenExpression:
+    active: true
+  UnsafeCast:
+    active: true
+
+style:
+  active: true
+  UnnecessaryAnnotationUseSiteTarget:
+    active: true
+  UnnecessaryLet:
+    active: true
+  UnnecessaryParentheses:
+    active: true
+  UnusedParameter:
+    active: true
+  WildcardImport:
+    active: true

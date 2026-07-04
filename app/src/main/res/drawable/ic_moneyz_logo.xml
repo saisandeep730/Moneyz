@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Background Card shape matching the app theme launcher icon -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M15,0 L105,0 A15,15 0 0 1 120,15 L120,105 A15,15 0 0 1 105,120 L15,120 A15,15 0 0 1 0,105 L0,15 A15,15 0 0 1 15,0 Z" />
+
+    <!-- Left stem of General 'M' (White) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M27,35 C27,32.8 28.8,31 L33,31 L33,89 L27,89 Z" />
+
+    <!-- Stylized connection and Rupee symbol '₹' (Neon Green) -->
+    <!-- This includes the glowing aerodynamic lines that merge from M's center to the double-horizontal-bars and loops of the Rupee ₹ sign -->
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M33,31 L53,52 L60,45 L41,31 Z" />
+
+    <!-- Rupee Top Horizontal Wing with aerodynamic round corner -->
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M51,31 L91,31 C95.4,31 98.4,34.6 97.4,38 C96.4,41.4 93.4,43 89,43 L63,43 Z" />
+
+    <!-- Rupee Middle Horizontal Wing -->
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M51,48 L90,48 C94.4,48 97.4,51.6 96.4,55 C95.4,58.4 92.4,60 88,60 L62,60 Z" />
+
+    <!-- Rupee Curved Loop -->
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M61,60 C61,60 61,68 69,68 C77,68 81,64 81,60 C81,56 81,60 81,60 Z" />
+
+    <!-- Rupee Drag Down Slanted Leg -->
+    <path
+        android:fillColor="#00E676"
+        android:pathData="M61,68 L87,89 C89,90.6 91,90.6 93,89 C95,87 95,84 93,82 L70,62 Z" />
+
+</vector>
