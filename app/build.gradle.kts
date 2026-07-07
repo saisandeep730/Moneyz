@@ -89,7 +89,7 @@ dependencies {
   implementation(libs.androidx.lifecycle.viewmodel.compose)
   implementation(libs.androidx.navigation.compose)
   implementation("com.google.firebase:firebase-auth:23.1.0")
-  implementation("com.google.firebase:firebase-firestore:25.1.1")
+  implementation("com.google.firebase:firebase-firestore:26.4.0")
   implementation(libs.androidx.room.ktx)
   implementation(libs.androidx.room.runtime)
   // implementation(libs.coil.compose)
